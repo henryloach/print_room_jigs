@@ -79,14 +79,14 @@ var jobData = {
 }
 
 // counter size
-var counterSizeOptionsGroup = textInputWindow.add("group")
-counterSizeOptionsGroup.orientation = "column"
-counterSizeOptionsGroup.add("statictext", undefined, "Counter Size")
-var counterSizeOptions = counterSizeOptionsGroup.add("dropdownlist", undefined, ["Big", "Medium", "Small"])
-counterSizeOptions.selection = "Big"
-counterSizeOptions.onChange = function () {
-    jobData.size = counterSizeOptions.selection.text
-}
+// var counterSizeOptionsGroup = textInputWindow.add("group")
+// counterSizeOptionsGroup.orientation = "column"
+// counterSizeOptionsGroup.add("statictext", undefined, "Counter Size")
+// var counterSizeOptions = counterSizeOptionsGroup.add("dropdownlist", undefined, ["Big", "Medium", "Small"])
+// counterSizeOptions.selection = "Big"
+// counterSizeOptions.onChange = function () {
+//     jobData.size = counterSizeOptions.selection.text
+// }
 
 // color options
 var counterColorOptionsGroup = textInputWindow.add("group")
@@ -190,8 +190,8 @@ function generateDocument() {
 
     //
 
-    var diceBlackFile = new File("C:\\Users\\Roland\\Documents\\swiss_jigs\\assets\\Dice_Black.ai")
-    var diceWhiteFile = new File("C:\\Users\\Roland\\Documents\\swiss_jigs\\assets\\Dice_White.ai")
+    var diceBlackFile = new File("C:\\Users\\Roland\\Documents\\print_room_jigs\\assets\\Dice_Black.ai")
+    var diceWhiteFile = new File("C:\\Users\\Roland\\Documents\\print_room_jigs\\assets\\Dice_White.ai")
 
     var baseDiceBlack = document.placedItems.add()
     baseDiceBlack.file = diceBlackFile
