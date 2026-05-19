@@ -180,6 +180,7 @@ function generateDocument() {
     var textWidth = tempTextFrame.width
     var textHeight = tempTextFrame.height
     tempTextFrame.remove()
+    alert(textWidth)
 
     const rotationRactor = 8.5 / 210
     const arcFactor = 10 / 160
@@ -293,17 +294,20 @@ function generateDocument() {
             diceInstance.embed()
 
             // Arcs
-            var arcRadius = mmToPoints(activeJig.arcRadius)
 
-            var arcGap = 8
-            var leftArcStart = 90 + (textAngleDegrees / 2) + arcGap - (arcFactor * textWidth - 1.1)
-            var leftArcEnd = 251
-            var leftArc = drawArc(xPt, yPt, arcRadius, leftArcStart, leftArcEnd)
-            leftArc.strokeWidth = 1
-            var rightArcStart = 90 - (textAngleDegrees / 2) - arcGap + (arcFactor * textWidth - 1.1)
-            var rightArcEnd = - 71
-            var rightArc = drawArc(xPt, yPt, arcRadius, rightArcStart, rightArcEnd)
-            rightArc.strokeWidth = 1
+            if (textWidth < 210 ) {
+                var arcRadius = mmToPoints(activeJig.arcRadius)
+    
+                var arcGap = 8
+                var leftArcStart = 90 + (textAngleDegrees / 2) + arcGap - (arcFactor * textWidth - 1.1)
+                var leftArcEnd = 251
+                var leftArc = drawArc(xPt, yPt, arcRadius, leftArcStart, leftArcEnd)
+                leftArc.strokeWidth = 1
+                var rightArcStart = 90 - (textAngleDegrees / 2) - arcGap + (arcFactor * textWidth - 1.1)
+                var rightArcEnd = - 71
+                var rightArc = drawArc(xPt, yPt, arcRadius, rightArcStart, rightArcEnd)
+                rightArc.strokeWidth = 1
+            }
 
         }
     }
