@@ -180,7 +180,6 @@ function generateDocument() {
     var textWidth = tempTextFrame.width
     var textHeight = tempTextFrame.height
     tempTextFrame.remove()
-    alert(textWidth)
 
     const rotationRactor = 8.5 / 210
     const arcFactor = 10 / 160
@@ -295,7 +294,7 @@ function generateDocument() {
 
             // Arcs
 
-            if (textWidth < 210 ) {
+            if ( textAngleDegrees < 300 ) {
                 var arcRadius = mmToPoints(activeJig.arcRadius)
     
                 var arcGap = 8
