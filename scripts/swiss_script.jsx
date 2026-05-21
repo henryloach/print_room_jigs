@@ -52,7 +52,7 @@ function makeTextInputWindow(formFactor) {
                 var colorGroup = knifeData.add("group");
                 colorGroup.orientation = "column";
                 colorGroup.add("statictext", undefined, "Text Colour:");
-                var color = colorGroup.add("dropdownlist", undefined, ["White", "Grey", "Black", "Deep Black"]);
+                var color = colorGroup.add("dropdownlist", undefined, ["White", "Grey", "Black"]);
                 color.selection = data[i][j].color;
                 color.onChange = function () {
                     data[i][j].color = color.selection.text;
@@ -106,14 +106,12 @@ function generateDocument(textData, formFactor) {
     var primerSpot = createSpotColor("RDG_PRIMER", [50, 0, 100, 10])
     var guideSpot = createSpotColor("PerfCutContour", [70, 0, 0, 25])
     var grey = createCMYKColor(0, 0, 0, 60)
-    var black = createCMYKColor(0, 0, 0, 100)
-    var deepBlack = createCMYKColor(74.97, 67.92, 67.05, 90.15)
+    var black = createCMYKColor(74.97, 67.92, 67.05, 90.15)
 
     const colorMap = {
         "White": whiteSpot,
         "Grey": grey,
         "Black": black,
-        "Deep Black": deepBlack,
     }
 
     // Linear Algebra - TODO replace this with simpler LERP
