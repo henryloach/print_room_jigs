@@ -158,13 +158,10 @@ function generateDocument() {
     var whiteSpot = createSpotColor("RDG_WHITE", [25, 25, 25, 25])
     var primerSpot = createSpotColor("RDG_PRIMER", [50, 0, 100, 10])
     var guideSpot = createSpotColor("PerfCutContour", [70, 0, 0, 25])
-    var grey = createCMYKColor(0, 0, 0, 60)
-    var black = createCMYKColor(0, 0, 0, 100)
-
+    var black = createCMYKColor(74.97, 67.92, 67.05, 90.15)
 
     const colorMap = {
         "White": whiteSpot,
-        "Grey": grey,
         "Black": black,
     }
 
@@ -306,6 +303,23 @@ function generateDocument() {
                 var rightArcEnd = - 71
                 var rightArc = drawArc(xPt, yPt, arcRadius, rightArcStart, rightArcEnd)
                 rightArc.strokeWidth = 1
+                
+                if (jobData.color === "White") {
+                    leftArc.strokeColor = black
+                    rightArc.strokeColor = black
+                }
+                else if (jobData.color === "Black") {
+                    leftArc.strokeColor = whiteSpot
+                    rightArc.strokeColor = whiteSpot
+                }
+                else {
+                    leftArc.strokeColor = ((column * activeJig.numRows + row) % 2 === 0)
+                    ? black
+                    : whiteSpot
+                    rightArc.strokeColor = ((column * activeJig.numRows + row) % 2 === 0)
+                    ? black
+                    : whiteSpot
+                }
             }
 
         }
