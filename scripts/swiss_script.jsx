@@ -105,7 +105,7 @@ function generateDocument(textData, formFactor) {
     var whiteSpot = createSpotColor("RDG_WHITE", [25, 25, 25, 25])
     var primerSpot = createSpotColor("RDG_PRIMER", [50, 0, 100, 10])
     var guideSpot = createSpotColor("PerfCutContour", [70, 0, 0, 25])
-    var grey = createCMYKColor(0, 0, 0, 60)
+    var grey = createCMYKColor(52.29, 42.66, 40.87, 6.26)
     var black = createCMYKColor(74.97, 67.92, 67.05, 90.15)
 
     const colorMap = {
