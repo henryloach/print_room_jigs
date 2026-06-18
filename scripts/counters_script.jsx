@@ -4,31 +4,37 @@ const fontData = {
         // "fullName": "Monotype-Corsiva-Regular", // home
         "sizeFactor": 0.80,
         "y-nudge": -1.2 / 8.0,
+        "rotationFactor" : 8.5 / 210,
     },
     "Classic Script": {
         "fullName": "DancingScript-Regular",
         "sizeFactor": 0.75,
         "y-nudge": -0.2 / 8.0,
+        "rotationFactor" : 8.5 / 210,
     },
     "Italic": {
         "fullName": "GentiumBookPlus-Italic",
         "sizeFactor": 0.85,
         "y-nudge": -1.2 / 8.0,
+        "rotationFactor" : 11.0 / 210,
     },
     "Serif": {
         "fullName": "Merriweather-Regular",
         "sizeFactor": 0.7,
         "y-nudge": -0.8 / 8.0,
+        "rotationFactor" : 8.5 / 210,
     },
     "Sans Serif": {
         "fullName": "Roboto-Medium",
         "sizeFactor": 0.65,
         "y-nudge": -1.0 / 8.0,
+        "rotationFactor" : 8.5 / 210,
     },
     "Handwritten": {
         "fullName": "Caveat-Regular",
         "sizeFactor": 0.8,
         "y-nudge": -0.4 / 8.0,
+        "rotationFactor" : 8.5 / 210,
     }
 }
 
@@ -178,7 +184,6 @@ function generateDocument() {
     var textHeight = tempTextFrame.height
     tempTextFrame.remove()
 
-    const rotationFactor = 8.5 / 210
     const arcFactor = 10 / 160
 
     //
@@ -249,7 +254,7 @@ function generateDocument() {
             // Rotate to top      
             var textAngleRadians = textWidth / innerRadius; // This is in points
             var textAngleDegrees = textAngleRadians * (180 / Math.PI);
-            var textStartAngle = - 90 + (textAngleDegrees / 2) - rotationFactor * textWidth;
+            var textStartAngle = - 90 + (textAngleDegrees / 2) - fontData[fontName].rotationFactor * textWidth;
             pathText.rotate(textStartAngle, true, true, true, true, Transformation.CENTER);
 
 
