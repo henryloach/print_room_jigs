@@ -178,7 +178,7 @@ function generateDocument() {
     var textHeight = tempTextFrame.height
     tempTextFrame.remove()
 
-    const rotationRactor = 8.5 / 210
+    const rotationFactor = 8.5 / 210
     const arcFactor = 10 / 160
 
     //
@@ -249,7 +249,7 @@ function generateDocument() {
             // Rotate to top      
             var textAngleRadians = textWidth / innerRadius; // This is in points
             var textAngleDegrees = textAngleRadians * (180 / Math.PI);
-            var textStartAngle = - 90 + (textAngleDegrees / 2) - rotationRactor * textWidth;
+            var textStartAngle = - 90 + (textAngleDegrees / 2) - rotationFactor * textWidth;
             pathText.rotate(textStartAngle, true, true, true, true, Transformation.CENTER);
 
 
