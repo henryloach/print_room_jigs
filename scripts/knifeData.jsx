@@ -1,7 +1,8 @@
 const knifeData = {
     "91 mm - Front": {
-        "inverted": false,
+        "positionType": "Front",    
         "length": 91.0,
+        "inverted": false,
         "leftRadius": 9.0,
         "rightRadius": 10.0,
         "fontSize": 8.0,
@@ -35,8 +36,9 @@ const knifeData = {
         "preset": { text: "", font: "Script", color: "White", primer: true },
     },
     "84 mm - Front": {
-        "inverted": false,
+        "positionType": "Front",    
         "length": 84.0,
+        "inverted": false,
         "leftRadius": 8.5,
         "rightRadius": 10.0,
         "fontSize": 8.0,
@@ -70,8 +72,9 @@ const knifeData = {
         "preset": { text: "", font: "Script", color: "White", primer: true },
     },
     "65 mm - Front ": {
-        "inverted": false,
+        "positionType": "Front",    
         "length": 65,
+        "inverted": false,
         "leftRadius": 8.075,
         "rightRadius": 8.075,
         "fontSize": 7,
@@ -102,8 +105,9 @@ const knifeData = {
         "preset": { text: "", font: "Script", color: "White", primer: true },
     },
     "58 mm - Front": {
-        "inverted": false,
+        "positionType": "Front",    
         "length": 58.75,
+        "inverted": false,
         "leftRadius": 7.125,
         "rightRadius": 7.125,
         "fontSize": 6.5,
@@ -136,8 +140,9 @@ const knifeData = {
         "preset": { text: "", font: "Script", color: "White", primer: true },
     },
     "58 mm - Back": {
-        "inverted": false,
+        "positionType": "Back",    
         "length": 58.75,
+        "inverted": false,
         "leftRadius": 7.125,
         "rightRadius": 7.125,
         "fontSize": 6.8,
@@ -164,8 +169,9 @@ const knifeData = {
         "preset": { text: "", font: "Script", color: "White", primer: true },
     },
     "91 mm - Back": {
-        "inverted": true,
+        "positionType": "Back",    
         "length": 91.0,
+        "inverted": true,
         "leftRadius": 9.0,
         "rightRadius": 10.0,
         "fontSize": 7.7,
@@ -193,6 +199,7 @@ const knifeData = {
         "preset": { text: "", font: "Script", color: "White", primer: true },
     },
     "91 mm - Fish Front": {
+        "positionType": "Special",    
         "inverted": false,
         "length": 91.0,
         "leftRadius": 9.0,
