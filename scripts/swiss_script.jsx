@@ -5,16 +5,310 @@
 //Script 
 
 var formFactorSelectionWindow = new Window("dialog", "Select Form Factor");
-for (var key in knifeData) {
-    (function (formFactorKey) {
-        formFactorSelectionWindow.add("button", undefined, formFactorKey).onClick = function () {
-            var formFactor = knifeData[formFactorKey];
-            var textInputWindow = makeTextInputWindow(formFactor);
-            formFactorSelectionWindow.hide();
-            textInputWindow.show();
-        };
-    })(key); // EIFE
+
+
+// ============================================================
+// SETTINGS
+// ============================================================
+
+var ROW_LABEL_WIDTH = 65;
+var CELL_WIDTH = 120;
+var CELL_HEIGHT = 42;
+
+var HEADER_HEIGHT = 28;
+var BUTTON_WIDTH = 110;
+var BUTTON_HEIGHT = 28;
+
+
+// ============================================================
+// HELPERS
+// ============================================================
+
+// ExtendScript-compatible replacement for Array.indexOf()
+function arrayContains(array, value) {
+    for (var i = 0; i < array.length; i++) {
+        if (array[i] === value) {
+            return true;
+        }
+    }
+
+    return false;
 }
+
+
+// Find a form factor by length + position type
+function findFormFactorKey(length, positionType) {
+
+    for (var key in knifeData) {
+
+        var data = knifeData[key];
+
+        if (
+            data.length === length &&
+            data.positionType === positionType
+        ) {
+            return key;
+        }
+    }
+
+    return null;
+}
+
+
+// Get a nice label for a button.
+//
+// Normally we just display the length, because the
+// column already tells us the position type.
+//
+// Special cases such as "91 mm - Fish Front"
+// can use a more descriptive label.
+function getButtonLabel(formFactorKey) {
+
+    var data = knifeData[formFactorKey];
+
+    if (data.positionType === "Special") {
+
+        // Remove the length prefix from the key.
+        // "91 mm - Fish Front" -> "Fish Front"
+
+        var separator = formFactorKey.indexOf(" - ");
+
+        if (separator !== -1) {
+            return formFactorKey.substring(separator + 3);
+        }
+
+        return formFactorKey;
+    }
+
+    return data.length + " mm";
+}
+
+
+// ============================================================
+// BUILD LISTS OF COLUMNS AND ROWS
+// ============================================================
+
+var positionTypes = [];
+var lengths = [];
+
+for (var key in knifeData) {
+
+    var data = knifeData[key];
+
+    if (!arrayContains(positionTypes, data.positionType)) {
+        positionTypes.push(data.positionType);
+    }
+
+    if (!arrayContains(lengths, data.length)) {
+        lengths.push(data.length);
+    }
+}
+
+
+// Sort lengths largest -> smallest
+lengths.sort(function (a, b) {
+    return b - a;
+});
+
+
+// ============================================================
+// MAIN CONTAINER
+// ============================================================
+
+var grid = formFactorSelectionWindow.add(
+    "group",
+    undefined,
+    undefined
+);
+
+grid.orientation = "column";
+grid.alignChildren = "left";
+grid.spacing = 0;
+
+
+// ============================================================
+// HEADER ROW
+// ============================================================
+
+var headerRow = grid.add(
+    "group",
+    undefined,
+    undefined
+);
+
+headerRow.orientation = "row";
+headerRow.spacing = 0;
+
+
+// Empty corner above row labels
+var corner = headerRow.add(
+    "statictext",
+    undefined,
+    ""
+);
+
+corner.preferredSize = [
+    ROW_LABEL_WIDTH,
+    HEADER_HEIGHT
+];
+
+
+// Column headings
+for (var c = 0; c < positionTypes.length; c++) {
+
+    var heading = headerRow.add(
+        "statictext",
+        undefined,
+        positionTypes[c]
+    );
+
+    heading.alignment = "center";
+
+    heading.preferredSize = [
+        CELL_WIDTH,
+        HEADER_HEIGHT
+    ];
+}
+
+
+// ============================================================
+// DATA ROWS
+// ============================================================
+
+for (var r = 0; r < lengths.length; r++) {
+
+    var length = lengths[r];
+
+    var row = grid.add(
+        "group",
+        undefined,
+        undefined
+    );
+
+    row.orientation = "row";
+    row.spacing = 0;
+
+
+    // --------------------------------------------------------
+    // ROW LABEL
+    // --------------------------------------------------------
+
+    var lengthLabel = row.add(
+        "statictext",
+        undefined,
+        length + " mm"
+    );
+
+    lengthLabel.alignment = "right";
+
+    lengthLabel.preferredSize = [
+        ROW_LABEL_WIDTH - 8,
+        CELL_HEIGHT
+    ];
+
+
+    // --------------------------------------------------------
+    // CELLS
+    // --------------------------------------------------------
+
+    for (var c = 0; c < positionTypes.length; c++) {
+
+        var positionType = positionTypes[c];
+
+        var cell = row.add(
+            "group",
+            undefined,
+            undefined
+        );
+
+        cell.orientation = "column";
+        cell.alignment = "center";
+        cell.alignChildren = "center";
+
+        cell.preferredSize = [
+            CELL_WIDTH,
+            CELL_HEIGHT
+        ];
+
+
+        // ----------------------------------------------------
+        // Find matching form factor
+        // ----------------------------------------------------
+
+        var formFactorKey =
+            findFormFactorKey(length, positionType);
+
+
+        // ----------------------------------------------------
+        // Empty cell
+        // ----------------------------------------------------
+
+        if (formFactorKey === null) {
+
+            // Nothing is added to the cell.
+            // The fixed cell size keeps the grid aligned.
+
+        }
+
+
+        // ----------------------------------------------------
+        // Form factor button
+        // ----------------------------------------------------
+
+        else {
+
+            var buttonLabel =
+                getButtonLabel(formFactorKey);
+
+            var button = cell.add(
+                "button",
+                undefined,
+                buttonLabel
+            );
+
+            button.preferredSize = [
+                BUTTON_WIDTH,
+                BUTTON_HEIGHT
+            ];
+
+
+            // Preserve the formFactorKey for this button
+            (function (formFactorKey) {
+
+                button.onClick = function () {
+
+                    var formFactor =
+                        knifeData[formFactorKey];
+
+                    var textInputWindow =
+                        makeTextInputWindow(formFactor);
+
+                    formFactorSelectionWindow.hide();
+
+                    textInputWindow.show();
+                };
+
+            })(formFactorKey);
+        }
+    }
+}
+
+
+// ============================================================
+// WINDOW BUTTONS / LAYOUT
+// ============================================================
+
+formFactorSelectionWindow.orientation = "column";
+formFactorSelectionWindow.alignChildren = "center";
+
+formFactorSelectionWindow.spacing = 8;
+formFactorSelectionWindow.margins = 15;
+
+
+// ============================================================
+// SHOW
+// ============================================================
+
 formFactorSelectionWindow.show();
 
 function makeTextInputWindow(formFactor) {
