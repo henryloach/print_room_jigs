@@ -1,10 +1,10 @@
-plate_size_x = 80.75;
-plate_size_y = 16.35;
-plate_mold_depth = 1.0;
+plate_size_x = 80.90;
+plate_size_y = 16.60;
+plate_mold_depth = 2.0;
 
 jig_size_x = 86.5;
 jig_size_y = 22.3;
-jig_size_z = 2.0;
+jig_size_z = 4.0;
 
 plate_top_x = (jig_size_x - plate_size_x) / 2;
 plate_top_y = (jig_size_y - plate_size_y) / 2;
